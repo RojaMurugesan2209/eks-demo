@@ -1,0 +1,14 @@
+{
+  "apiVersion": "v1",
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "web-dashboard",
+    "namespace": "monitoring",
+    "labels": {
+      "grafana_dashboard": "1"
+    }
+  },
+  "data": {
+    "web.json": "{\"uid\": \"web-demo\", \"title\": \"Web App\", \"schemaVersion\": 39, \"refresh\": \"10s\", \"time\": {\"from\": \"now-30m\", \"to\": \"now\"}, \"panels\": [{\"id\": 1, \"type\": \"timeseries\", \"title\": \"Requests/sec\", \"gridPos\": {\"x\": 0, \"y\": 0, \"w\": 12, \"h\": 8}, \"datasource\": {\"type\": \"prometheus\", \"uid\": \"prometheus\"}, \"targets\": [{\"expr\": \"sum(rate(http_requests_total[1m])) by (path)\", \"legendFormat\": \"{{path}}\", \"refId\": \"A\"}]}, {\"id\": 2, \"type\": \"timeseries\", \"title\": \"p95 latency (s)\", \"gridPos\": {\"x\": 12, \"y\": 0, \"w\": 12, \"h\": 8}, \"datasource\": {\"type\": \"prometheus\", \"uid\": \"prometheus\"}, \"targets\": [{\"expr\": \"histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[1m])) by (le))\", \"legendFormat\": \"\", \"refId\": \"A\"}]}, {\"id\": 3, \"type\": \"timeseries\", \"title\": \"Ready pods\", \"gridPos\": {\"x\": 0, \"y\": 8, \"w\": 12, \"h\": 8}, \"datasource\": {\"type\": \"prometheus\", \"uid\": \"prometheus\"}, \"targets\": [{\"expr\": \"kube_deployment_status_replicas_available{deployment=\\\"web\\\"}\", \"legendFormat\": \"\", \"refId\": \"A\"}]}, {\"id\": 4, \"type\": \"timeseries\", \"title\": \"CPU per pod\", \"gridPos\": {\"x\": 12, \"y\": 8, \"w\": 12, \"h\": 8}, \"datasource\": {\"type\": \"prometheus\", \"uid\": \"prometheus\"}, \"targets\": [{\"expr\": \"sum(rate(container_cpu_usage_seconds_total{pod=~\\\"web-.*\\\",container=\\\"web\\\"}[1m])) by (pod)\", \"legendFormat\": \"{{pod}}\", \"refId\": \"A\"}]}]}"
+  }
+}

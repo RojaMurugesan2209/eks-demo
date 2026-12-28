@@ -1,0 +1,23 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: eks-demo
+  region: ap-south-1
+  version: "1.36"
+upgradePolicy:
+  supportType: STANDARD   # never drift into costly extended support
+vpc:
+  nat:
+    gateway: Disable      # NAT gateways cost money
+managedNodeGroups:
+  - name: workers
+    instanceType: t3.small
+    desiredCapacity: 3
+    minSize: 3
+    maxSize: 3
+    volumeSize: 20
+addons:
+  - name: vpc-cni
+  - name: kube-proxy
+  - name: coredns
+  - name: metrics-server   # required by the autoscaler

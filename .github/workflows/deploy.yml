@@ -1,0 +1,27 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'chart/**']
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-south-1
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - run: |
+          IMAGE=${{ steps.ecr.outputs.registry }}/eks-demo
+          docker build -t $IMAGE:$GITHUB_SHA app
+          docker push $IMAGE:$GITHUB_SHA
+          aws eks update-kubeconfig --name eks-demo --region ap-south-1
+          helm upgrade --install web chart --set image.repository=$IMAGE \
+            --set image.tag=$GITHUB_SHA --atomic --wait
