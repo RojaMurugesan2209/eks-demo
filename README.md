@@ -27,8 +27,10 @@ In Grafana (http://localhost:3000) open the "Web App" dashboard.
     ./scripts/load.sh           # terminal 2
 
 Pods should grow from 2 toward 6, then shrink several minutes after the load stops.
-<img width="707" height="77" alt="image" src="https://github.com/user-attachments/assets/9722daa3-67b8-4b5e-8ad7-29c6f60b78b0" />
 
+<img width="1446" height="370" alt="image" src="https://github.com/user-attachments/assets/cce6801a-2ea8-401e-9041-97c72bf1d291" />
+
+<img width="1152" height="300" alt="image" src="https://github.com/user-attachments/assets/4a5c62c7-6033-4da3-ac39-12189fbc7c7a" />
 
 ## CI/CD
 Push this folder to GitHub, run `./scripts/github-oidc.sh user/repo`, then add the
