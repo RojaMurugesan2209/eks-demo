@@ -21,6 +21,10 @@ expect roughly $0.19/hour (estimate), about $4.50/day. AWS credits can cover thi
     kubectl -n monitoring port-forward svc/monitoring-grafana 3000:80
 
 In Grafana (http://localhost:3000) open the "Web App" dashboard.
+<img width="1871" height="926" alt="image" src="https://github.com/user-attachments/assets/39aeb1bd-8c00-4cb9-b211-991f24eb4665" />
+<img width="1832" height="830" alt="image" src="https://github.com/user-attachments/assets/fc976121-0051-47e0-9bde-caa0190b89b9" />
+<img width="1888" height="911" alt="image" src="https://github.com/user-attachments/assets/7cb195e3-fae0-4a67-ac87-e1d2a6b34c89" />
+<img width="1890" height="965" alt="image" src="https://github.com/user-attachments/assets/20d8e21d-0c07-41bf-ac16-2157299bc826" />
 
 ## Show autoscaling
     kubectl get hpa web -w      # terminal 1
